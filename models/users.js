@@ -117,6 +117,7 @@ const validateUpdateUser = (obj) => {
     username: Joi.string().trim().min(2).max(100),
     password: passwordComplexity(),
     bio: Joi.string(),
+    credit: Joi.array(),
   });
   return schema.validate(obj);
 };
