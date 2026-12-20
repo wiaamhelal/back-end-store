@@ -216,7 +216,7 @@ app.listen(PORT, "0.0.0.0", () => {
 
 const https = require("https");
 
-const PING_URL = "https://back-end-store-7vrx.onrender.com/api/health";
+const PING_URL = "https://back-end-store-7vrx.onrender.com/";
 
 setInterval(() => {
   https
