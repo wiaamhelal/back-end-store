@@ -104,7 +104,7 @@
 // const PORT = process.env.PORT || 8000;
 
 // app.listen(PORT, () => console.log("port is running 8000"));
-
+require("dotenv").config();
 const express = require("express");
 const connectToDb = require("./config/connectToDb");
 const { notFound, errorHandler } = require("./models/error");
@@ -116,8 +116,6 @@ const xss = require("xss-clean");
 const rateLimit = require("express-rate-limit");
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 const translateRoutes = require("./routes/translate");
-
-require("dotenv").config();
 
 const app = express();
 
@@ -227,6 +225,6 @@ setInterval(() => {
     .on("error", (err) => {
       console.error("Ping failed:", err.message);
     });
-}, 12 * 60 * 1000);
+}, 14 * 60 * 1000);
 
-console.log("Ping service started: every 12 minutes");
+console.log("Ping service started: every 14 minutes");
