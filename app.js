@@ -127,9 +127,25 @@ app.use(helmet());
 app.use(xss());
 app.use(hpp());
 
+// app.use(
+//   cors({
+//     origin: process.env.CLIENT_URL || "http://localhost:3000",
+//     credentials: true,
+//   })
+// );
+const allowedOrigins = ["http://localhost:3000", process.env.CLIENT_URL].filter(
+  Boolean
+);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );
@@ -225,6 +241,6 @@ setInterval(() => {
     .on("error", (err) => {
       console.error("Ping failed:", err.message);
     });
-}, 14 * 60 * 1000);
+}, 10 * 60 * 1000);
 
-console.log("Ping service started: every 14 minutes");
+console.log("Ping service started: every 10 minutes");
